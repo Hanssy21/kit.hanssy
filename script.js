@@ -2431,46 +2431,69 @@ function eliminarJugador() {
 }
 
 
-// ==========================================
-// HANSSY ROY - PALANCA BISSMILLAH
-// ==========================================
 
-const panel = document.querySelector(".hanssy-bismillah");
-const lever = document.getElementById("hanssy-lever");
-const feedback = document.getElementById("bismillah-feedback");
-const resetButton = document.getElementById("bismillahReset");
+/* ==========================================
+   HANSSY ROY - PALANCA BISSMILLAH
+========================================== */
 
-let palancaActiva = false;
+document.addEventListener("DOMContentLoaded", () => {
 
-// ==========================================
-// ACTIVAR PALANCA
-// ==========================================
+    const panel = document.querySelector(".hanssy-bismillah");
+    const lever = document.getElementById("hanssy-lever");
+    const feedback = document.getElementById("bismillah-feedback");
+    const resetButton = document.getElementById("bismillahReset");
 
-function activarPalanca() {
+    if (!panel || !lever || !feedback || !resetButton) {
+        console.error("No se encontraron los elementos de la palanca");
+        return;
+    }
 
-    if (palancaActiva) return;
+    let palancaActiva = false;
 
-    palancaActiva = true;
+    function activarPalanca() {
 
-    // Borrar contenido de la pantalla
-    panel.classList.add("activated");
+        if (palancaActiva) return;
 
-    // Bajar palanca
-    lever.classList.add("lever-down");
+        palancaActiva = true;
 
-    // Mostrar letrero al terminar
-    setTimeout(() => {
-        feedback.classList.add("active");
-    }, 500);
-}
+        // Borrar los letreros iniciales
+        panel.classList.add("activated");
 
-// Clic o toque
-lever.addEventListener("click", activarPalanca);
+        // Bajar la palanca
+        lever.classList.add("lever-down");
 
-// ==========================================
-// REINICIAR
-// ==========================================
+        // Mostrar mensaje final
+        setTimeout(() => {
+            feedback.classList.add("active");
+        }, 500);
+    }
 
-resetButton.addEventListener("click", () => {
-    window.location.reload();
+    // Presionar la palanca
+    lever.addEventListener("click", activarPalanca);
+
+    // También permitir arrastrarla hacia abajo
+    let inicioY = 0;
+
+    lever.addEventListener("pointerdown", event => {
+        inicioY = event.clientY;
+        lever.setPointerCapture(event.pointerId);
+    });
+
+    lever.addEventListener("pointerup", event => {
+        const distancia = event.clientY - inicioY;
+
+        if (distancia > 15) {
+            activarPalanca();
+        }
+    });
+
+    // Reiniciar
+    resetButton.addEventListener("click", () => {
+        palancaActiva = false;
+        panel.classList.remove("activated");
+        lever.classList.remove("lever-down");
+        feedback.classList.remove("active");
+    });
+
 });
+
