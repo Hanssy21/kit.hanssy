@@ -3749,20 +3749,143 @@ body {
     box-shadow: 0 0 12px #ff4d6d;
 }
 
-/* ==========================================
-   HANSSY ROY - PALANCA CORREGIDA
-========================================== */
+/* =====================================================
+   HANSSY ROY - PANEL BISSMILLAH
+   CSS COMPLETO CORREGIDO
+===================================================== */
 
 .hanssy-bismillah {
     position: relative;
+    width: min(100%, 590px);
+    min-height: 690px;
+    margin: 30px auto;
+    padding: 28px;
+    box-sizing: border-box;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #17201e,
+            #0b1015 75%
+        );
+
+    border: 4px solid #38464b;
+    border-radius: 30px;
+
+    box-shadow:
+        0 0 15px #00ffc355,
+        inset 0 0 25px #000;
+
+    transition: border-color .4s ease,
+                box-shadow .4s ease;
 }
 
-/* PALANCA */
+/* =====================================================
+   CABECERA
+===================================================== */
+
+.bismillah-header {
+    min-height: 105px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    background: #10191b;
+
+    border: 3px solid #00ffad;
+    border-radius: 17px;
+
+    box-shadow:
+        0 0 15px #00ffad,
+        inset 0 0 15px #00ffad33;
+}
+
+.arabic-small {
+    color: #ffe900;
+
+    font-size: 25px;
+    text-align: center;
+
+    text-shadow:
+        0 0 8px #00ff9d,
+        0 0 15px #ffee00;
+}
+
+.bismillah-header span {
+    margin-top: 8px;
+    color: white;
+    font-weight: bold;
+}
+
+/* =====================================================
+   MENSAJE CENTRAL
+===================================================== */
+
+.bismillah-message {
+    margin-top: 25px;
+    padding: 30px 12px;
+
+    text-align: center;
+
+    background: #07140f;
+
+    border: 2px solid #00b879;
+    border-radius: 20px;
+
+    box-shadow:
+        0 0 12px #00ff9d55;
+}
+
+.arabic-large {
+    color: #fffde2;
+
+    font-size: clamp(25px, 6vw, 54px);
+    line-height: 1.7;
+
+    text-shadow:
+        0 0 8px #fff,
+        0 0 20px #ffff76,
+        0 0 35px #cfff00;
+}
+
+.bismillah-message p {
+    color: #fff;
+
+    font-size: clamp(15px, 3.5vw, 23px);
+    line-height: 1.7;
+
+    margin-bottom: 0;
+}
+
+/* =====================================================
+   ÁREA DE LA PALANCA
+===================================================== */
+
+.lever-area {
+    position: relative;
+
+    height: 260px;
+    margin-top: 25px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+/* =====================================================
+   PALANCA
+===================================================== */
 
 #hanssy-lever {
     position: absolute;
+
     top: 10px;
     left: 50%;
+
     width: 90px;
     height: 165px;
 
@@ -3770,66 +3893,365 @@ body {
     transform-origin: 50% 90%;
 
     cursor: pointer;
-    touch-action: pan-y;
+
+    touch-action: none;
     user-select: none;
+    -webkit-user-select: none;
     -webkit-tap-highlight-color: transparent;
 
-    transition: transform .5s ease;
+    transition:
+        transform .5s cubic-bezier(.2,.8,.2,1);
+
     z-index: 20;
 }
 
+/* PALANCA BAJADA */
+
 #hanssy-lever.lever-down {
-    transform: translateX(-50%) rotate(25deg);
+    transform:
+        translateX(-50%) rotate(25deg);
 }
 
-/* CONTENIDO QUE DESAPARECE */
+/* =====================================================
+   BOLA ROJA
+===================================================== */
 
-.hanssy-bismillah .contenido-pantalla {
-    opacity: 1;
-    transform: scale(1);
-    transition: opacity .5s ease, transform .5s ease;
-}
-
-.hanssy-bismillah.activated .contenido-pantalla {
-    opacity: 0;
-    transform: scale(.85);
-    pointer-events: none;
-}
-
-/* LETRERO FINAL */
-
-#bismillah-feedback {
+.lever-ball {
     position: absolute;
-    top: 45%;
+
+    top: 0;
     left: 50%;
-    width: 90%;
 
-    transform: translate(-50%, -50%) scale(.7);
+    width: 62px;
+    height: 62px;
 
-    opacity: 0;
-    pointer-events: none;
-    z-index: 15;
+    transform: translateX(-50%);
 
-    transition: opacity .6s ease,
-                transform .6s ease;
+    background:
+        radial-gradient(
+            circle at 35% 30%,
+            #ff7777,
+            #ed0000 55%,
+            #700000
+        );
+
+    border: 3px solid #ff5555;
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 15px red,
+        inset 0 0 10px #fff5;
 }
 
-#bismillah-feedback.active {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
+/* =====================================================
+   VARILLA METÁLICA
+===================================================== */
+
+.lever-stick {
+    position: absolute;
+
+    top: 52px;
+    left: 50%;
+
+    width: 17px;
+    height: 112px;
+
+    transform: translateX(-50%);
+
+    background:
+        linear-gradient(
+            90deg,
+            #777,
+            #fff,
+            #888
+        );
+
+    border-radius: 15px;
+
+    box-shadow:
+        0 0 8px #000;
 }
 
-/* LUZ VERDE */
+/* =====================================================
+   BASE
+===================================================== */
+
+.lever-base {
+    position: absolute;
+
+    bottom: 30px;
+
+    width: 130px;
+    height: 35px;
+
+    background:
+        linear-gradient(
+            #555,
+            #171717
+        );
+
+    border: 2px solid #777;
+    border-radius: 30px;
+}
+
+/* =====================================================
+   LUZ
+===================================================== */
+
+.lever-light {
+    width: 15px;
+    height: 15px;
+
+    margin: 8px 15px;
+
+    background: red;
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 12px red;
+
+    transition:
+        background .4s ease,
+        box-shadow .4s ease;
+}
+
+/* LUZ VERDE ACTIVADA */
 
 .hanssy-bismillah.activated .lever-light {
     background: #00ff99;
-    box-shadow: 0 0 20px #00ff99;
+
+    box-shadow:
+        0 0 20px #00ff99;
 }
 
-/* BOTÓN REINICIAR */
+/* =====================================================
+   INSTRUCCIÓN
+===================================================== */
+
+.lever-instruction {
+    position: absolute;
+
+    bottom: 0;
+
+    color: #aaa;
+    font-size: 14px;
+}
+
+/* =====================================================
+   CONTENIDO INICIAL
+===================================================== */
+
+.hanssy-bismillah .contenido-pantalla {
+    opacity: 1;
+
+    transform: scale(1);
+
+    transition:
+        opacity .5s ease,
+        transform .5s ease;
+}
+
+/* DESAPARECER AL ACTIVAR */
+
+.hanssy-bismillah.activated .contenido-pantalla {
+    opacity: 0;
+
+    transform: scale(.85);
+
+    pointer-events: none;
+}
+
+/* =====================================================
+   MENSAJE FINAL BISSMILLAH
+===================================================== */
+
+#bismillah-feedback {
+    position: absolute;
+
+    top: 45%;
+    left: 50%;
+
+    width: 90%;
+
+    transform:
+        translate(-50%, -50%) scale(.7);
+
+    color: #ffe900;
+
+    font-size: clamp(20px, 5vw, 32px);
+    font-weight: bold;
+
+    text-align: center;
+
+    text-shadow:
+        0 0 20px #00ff9d;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    z-index: 15;
+
+    transition:
+        opacity .6s ease,
+        transform .6s ease;
+}
+
+/* MENSAJE ACTIVADO */
+
+#bismillah-feedback.active {
+    opacity: 1;
+
+    transform:
+        translate(-50%, -50%) scale(1);
+}
+
+/* =====================================================
+   MARCA DE AGUA
+===================================================== */
+
+.hanssy-watermark {
+    position: absolute;
+
+    bottom: 12px;
+    right: 18px;
+
+    color: #d4af37;
+
+    opacity: .25;
+
+    font-size: 15px;
+    font-weight: 900;
+
+    letter-spacing: 5px;
+
+    text-shadow:
+        0 0 8px gold;
+
+    pointer-events: none;
+}
+
+/* =====================================================
+   PANEL ACTIVADO
+===================================================== */
+
+.hanssy-bismillah.activated {
+    border-color: #00ffad;
+
+    box-shadow:
+        0 0 25px #00ffad,
+        inset 0 0 30px #00ffad33;
+}
+
+/* =====================================================
+   BOTÓN REINICIAR
+===================================================== */
 
 .bismillah-reset {
     position: relative;
-    z-index: 25;
+
+    display: block;
+
+    width: 90px;
+    height: 65px;
+
+    margin: 15px auto;
+
+    border: 2px solid #00ffad;
+    border-radius: 15px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #17201e,
+            #050909
+        );
+
+    color: #ffe900;
+
+    font-size: 32px;
+
     cursor: pointer;
+
+    z-index: 25;
+
+    box-shadow:
+        0 0 12px #00ffad,
+        inset 0 0 12px #00ffad33;
+
+    transition: .3s;
+}
+
+.bismillah-reset:hover {
+    background: #00ffad;
+
+    color: #07140f;
+
+    box-shadow:
+        0 0 25px #00ffad;
+
+    transform: scale(1.08);
+}
+
+.bismillah-reset:active {
+    transform: scale(.92);
+}
+
+/* =====================================================
+   RESPONSIVE - TABLET Y MÓVIL
+===================================================== */
+
+@media (max-width: 600px) {
+
+    .hanssy-bismillah {
+        width: 94%;
+
+        min-height: 600px;
+
+        padding: 16px;
+
+        border-radius: 22px;
+    }
+
+    .bismillah-header {
+        min-height: 90px;
+    }
+
+    .arabic-small {
+        font-size: clamp(17px, 4.5vw, 24px);
+    }
+
+    .bismillah-message {
+        padding: 20px 8px;
+    }
+
+    .lever-area {
+        height: 240px;
+    }
+
+    #hanssy-lever {
+        height: 150px;
+    }
+
+}
+
+/* =====================================================
+   MÓVILES PEQUEÑOS
+===================================================== */
+
+@media (max-width: 360px) {
+
+    .hanssy-bismillah {
+        padding: 12px;
+    }
+
+    .bismillah-message p {
+        font-size: 14px;
+    }
+
+    .lever-ball {
+        width: 55px;
+        height: 55px;
+    }
+
 }

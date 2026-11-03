@@ -2432,68 +2432,128 @@ function eliminarJugador() {
 
 
 
+
+
 /* ==========================================
    HANSSY ROY - PALANCA BISSMILLAH
+   VERSIÓN CORREGIDA
 ========================================== */
 
-document.addEventListener("DOMContentLoaded", () => {
+(() => {
 
-    const panel = document.querySelector(".hanssy-bismillah");
-    const lever = document.getElementById("hanssy-lever");
-    const feedback = document.getElementById("bismillah-feedback");
-    const resetButton = document.getElementById("bismillahReset");
+    function iniciarPalancaBismillah() {
 
-    if (!panel || !lever || !feedback || !resetButton) {
-        console.error("No se encontraron los elementos de la palanca");
-        return;
-    }
+        const panel = document.querySelector(
+            ".hanssy-bismillah"
+        );
 
-    let palancaActiva = false;
+        const lever = document.getElementById(
+            "hanssy-lever"
+        );
 
-    function activarPalanca() {
+        const feedback = document.getElementById(
+            "bismillah-feedback"
+        );
 
-        if (palancaActiva) return;
+        const resetButton = document.getElementById(
+            "bismillahReset"
+        );
 
-        palancaActiva = true;
-
-        // Borrar los letreros iniciales
-        panel.classList.add("activated");
-
-        // Bajar la palanca
-        lever.classList.add("lever-down");
-
-        // Mostrar mensaje final
-        setTimeout(() => {
-            feedback.classList.add("active");
-        }, 500);
-    }
-
-    // Presionar la palanca
-    lever.addEventListener("click", activarPalanca);
-
-    // También permitir arrastrarla hacia abajo
-    let inicioY = 0;
-
-    lever.addEventListener("pointerdown", event => {
-        inicioY = event.clientY;
-        lever.setPointerCapture(event.pointerId);
-    });
-
-    lever.addEventListener("pointerup", event => {
-        const distancia = event.clientY - inicioY;
-
-        if (distancia > 15) {
-            activarPalanca();
+        if (!panel || !lever || !feedback || !resetButton) {
+            console.error("Error: faltan elementos de la palanca");
+            return;
         }
-    });
 
-    // Reiniciar
-    resetButton.addEventListener("click", () => {
-        palancaActiva = false;
-        panel.classList.remove("activated");
-        lever.classList.remove("lever-down");
-        feedback.classList.remove("active");
-    });
+        let activada = false;
+        let inicioY = 0;
+        let arrastrando = false;
 
-});
+        function activarPalanca() {
+
+            if (activada) return;
+
+            activada = true;
+
+            panel.classList.add("activated");
+            lever.classList.add("lever-down");
+
+            feedback.classList.remove("active");
+
+            setTimeout(() => {
+                feedback.classList.add("active");
+            }, 500);
+
+            console.log("Palanca Bismillah activada");
+        }
+
+        function reiniciarPalanca() {
+
+            activada = false;
+            arrastrando = false;
+
+            panel.classList.remove("activated");
+            lever.classList.remove("lever-down");
+            feedback.classList.remove("active");
+
+            console.log("Palanca Bismillah reiniciada");
+        }
+
+        // CLIC Y TOQUE
+        lever.addEventListener("click", activarPalanca);
+
+        // ARRASTRAR HACIA ABAJO
+        lever.addEventListener("pointerdown", (event) => {
+
+            if (activada) return;
+
+            inicioY = event.clientY;
+            arrastrando = true;
+
+            lever.setPointerCapture(event.pointerId);
+
+        });
+
+        lever.addEventListener("pointerup", (event) => {
+
+            if (!arrastrando) return;
+
+            const distancia = event.clientY - inicioY;
+
+            arrastrando = false;
+
+            if (distancia > 15) {
+                activarPalanca();
+            }
+
+        });
+
+        lever.addEventListener("pointercancel", () => {
+            arrastrando = false;
+        });
+
+        // BOTÓN REINICIAR
+        resetButton.addEventListener(
+            "click",
+            reiniciarPalanca
+        );
+
+        console.log("HANSSY ROY - Palanca lista");
+
+    }
+
+    if (document.readyState === "loading") {
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            iniciarPalancaBismillah
+        );
+
+    } else {
+
+        iniciarPalancaBismillah();
+
+    }
+
+})();
+
 
