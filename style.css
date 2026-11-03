@@ -4064,3 +4064,79 @@ body {
     }
 
 }
+/* ==========================================
+   BOTÓN REINICIAR BISSMILLAH
+========================================== */
+
+.bismillah-reset {
+    display: block;
+
+    width: 90px;
+    height: 65px;
+
+    margin: 15px auto;
+
+    border: 2px solid #00ffad;
+    border-radius: 15px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #17201e,
+            #050909
+        );
+
+    color: #ffe900;
+
+    font-size: 32px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 0 12px #00ffad,
+        inset 0 0 12px #00ffad33;
+
+    transition: .3s;
+}
+
+.bismillah-reset:hover {
+    background: #00ffad;
+
+    color: #07140f;
+
+    box-shadow:
+        0 0 25px #00ffad;
+
+    transform: scale(1.08);
+}
+
+.bismillah-reset:active {
+    transform: scale(.92);
+}
+
+
+/* ==========================================
+   MARCA DE AGUA HANSSY ROY
+========================================== */
+
+.hanssy-watermark {
+    position: absolute;
+
+    bottom: 12px;
+    right: 18px;
+
+    color: #d4af37;
+
+    opacity: .25;
+
+    font-size: 15px;
+
+    font-weight: 900;
+
+    letter-spacing: 5px;
+
+    text-shadow:
+        0 0 8px gold;
+
+    pointer-events: none;
+}

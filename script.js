@@ -2531,3 +2531,22 @@ document.addEventListener("DOMContentLoaded", () => {
     console.log("HANSSY ROY - Palanca activada");
 
 });
+// ==========================================
+// BOTÓN REINICIAR BISSMILLAH
+// ==========================================
+
+const resetButton = document.getElementById("bismillahReset");
+
+resetButton.addEventListener("click", () => {
+
+    const panel = document.querySelector(".hanssy-bismillah");
+    const lever = document.querySelector(".lever-handle");
+    const feedback = document.querySelector(".bismillah-feedback");
+
+    panel.classList.remove("activated");
+
+    lever.style.transform = "translateX(-50%)";
+
+    feedback.classList.remove("active");
+
+});
