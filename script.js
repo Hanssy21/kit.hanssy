@@ -2429,3 +2429,105 @@ function eliminarJugador() {
     actualizarRanking();
 
 }
+
+/* ==========================================
+   HANSSY ROY - PALANCA INTERACTIVA
+========================================== */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const lever = document.getElementById("hanssy-lever");
+    const panel = document.querySelector(".hanssy-bismillah");
+    const feedback = document.getElementById("bismillah-feedback");
+
+    if (!lever || !panel || !feedback) return;
+
+    let dragging = false;
+    let startY = 0;
+    let movement = 0;
+    let activated = false;
+
+    const limite = 85;
+
+    lever.addEventListener("pointerdown", (event) => {
+
+        dragging = true;
+        activated = false;
+        startY = event.clientY;
+        movement = 0;
+
+        lever.setPointerCapture(event.pointerId);
+        lever.style.cursor = "grabbing";
+
+    });
+
+    lever.addEventListener("pointermove", (event) => {
+
+        if (!dragging) return;
+
+        movement = Math.max(
+            0,
+            Math.min(limite, event.clientY - startY)
+        );
+
+        lever.style.transform =
+            `translateX(-50%) translateY(${movement}px)`;
+
+        if (movement >= limite && !activated) {
+            activarBismillah();
+        }
+
+    });
+
+    function restaurarPalanca() {
+
+        dragging = false;
+        lever.style.cursor = "grab";
+
+        lever.style.transition =
+            "transform .4s ease";
+
+        lever.style.transform =
+            "translateX(-50%)";
+
+        setTimeout(() => {
+            lever.style.transition = "";
+        }, 450);
+    }
+
+    lever.addEventListener("pointerup", () => {
+        if (!dragging) return;
+        restaurarPalanca();
+    });
+
+    lever.addEventListener("pointercancel", () => {
+        if (dragging) restaurarPalanca();
+    });
+
+    function activarBismillah() {
+
+        if (activated) return;
+
+        activated = true;
+
+        panel.classList.add("activated");
+
+        feedback.classList.remove("active");
+
+        void feedback.offsetWidth;
+
+        feedback.classList.add("active");
+
+        if (navigator.vibrate) {
+            navigator.vibrate(100);
+        }
+
+        setTimeout(() => {
+            panel.classList.remove("activated");
+        }, 2000);
+
+    }
+
+    console.log("HANSSY ROY - Palanca activada");
+
+});
