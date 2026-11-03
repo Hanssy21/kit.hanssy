@@ -2430,49 +2430,47 @@ function eliminarJugador() {
 
 }
 
+
 // ==========================================
 // HANSSY ROY - PALANCA BISSMILLAH
 // ==========================================
 
 const panel = document.querySelector(".hanssy-bismillah");
-const lever = document.querySelector(".lever-handle");
-const feedback = document.querySelector(".bismillah-feedback");
+const lever = document.getElementById("hanssy-lever");
+const feedback = document.getElementById("bismillah-feedback");
 const resetButton = document.getElementById("bismillahReset");
 
 let palancaActiva = false;
 
-lever.addEventListener("click", () => {
+// ==========================================
+// ACTIVAR PALANCA
+// ==========================================
+
+function activarPalanca() {
 
     if (palancaActiva) return;
 
     palancaActiva = true;
 
-    // Ocultar mensaje anterior
-    feedback.classList.remove("active");
-
-    // Ocultar pantalla oscura
+    // Borrar contenido de la pantalla
     panel.classList.add("activated");
 
-    // Bajar la palanca
-    lever.style.transition = "transform 0.7s ease";
-    lever.style.transform = "translateX(-50%) rotate(25deg)";
+    // Bajar palanca
+    lever.classList.add("lever-down");
 
-    // Mostrar mensajes cuando termine de bajar
+    // Mostrar letrero al terminar
     setTimeout(() => {
-
         feedback.classList.add("active");
+    }, 500);
+}
 
-    }, 700);
-
-});
-
+// Clic o toque
+lever.addEventListener("click", activarPalanca);
 
 // ==========================================
-// BOTÓN REINICIAR ﷽
+// REINICIAR
 // ==========================================
 
 resetButton.addEventListener("click", () => {
-
     window.location.reload();
-
 });

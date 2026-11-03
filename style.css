@@ -4158,3 +4158,96 @@ body {
 .bismillah-feedback {
     z-index: 10;
 }
+/* ==========================================
+   PALANCA MÁS FÁCIL DE BAJAR
+========================================== */
+
+.lever-handle {
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.5s cubic-bezier(.2,.8,.2,1);
+}
+
+/* Palanca bajada */
+
+.lever-handle.lever-down {
+    transform: translateX(-50%) rotate(25deg);
+}
+
+/* ==========================================
+   BORRAR CONTENIDO DE LA PANTALLA
+========================================== */
+
+.contenido-pantalla {
+    transition: opacity 0.4s ease,
+                transform 0.4s ease;
+}
+
+.contenido-pantalla.contenido-oculto {
+    opacity: 0;
+    transform: scale(0.85);
+    pointer-events: none;
+}
+
+/* ==========================================
+   APARICIÓN DE LOS LETREROS
+========================================== */
+
+.bismillah-feedback {
+    opacity: 0;
+    transform: scale(0.7) translateY(15px);
+    transition: opacity 0.6s ease,
+                transform 0.6s ease;
+    pointer-events: none;
+}
+
+.bismillah-feedback.active {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+}
+/* ==========================================
+   HANSSY ROY - NUEVA ANIMACIÓN DE PALANCA
+========================================== */
+
+.hanssy-bismillah .contenido-pantalla {
+    transition: opacity 0.5s ease,
+                transform 0.5s ease;
+}
+
+.hanssy-bismillah.activated .contenido-pantalla {
+    opacity: 0;
+    transform: scale(0.85);
+    pointer-events: none;
+}
+
+/* PALANCA FÁCIL DE PRESIONAR */
+
+#hanssy-lever {
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.5s ease;
+    transform-origin: center bottom;
+}
+
+#hanssy-lever.lever-down {
+    transform: rotate(25deg);
+}
+
+/* LETRERO FINAL */
+
+#bismillah-feedback {
+    opacity: 0;
+    transform: scale(0.7);
+    transition: opacity 0.7s ease,
+                transform 0.7s ease;
+    pointer-events: none;
+}
+
+#bismillah-feedback.active {
+    opacity: 1;
+    transform: scale(1);
+}
