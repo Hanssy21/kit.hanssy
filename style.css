@@ -4140,3 +4140,21 @@ body {
 
     pointer-events: none;
 }
+/* ==========================================
+   ACTIVACIÓN DE BISSMILLAH
+========================================== */
+
+.hanssy-bismillah.activated {
+    border-color: #00ffad;
+    box-shadow:
+        0 0 25px #00ffad,
+        inset 0 0 30px #00ffad33;
+}
+
+.lever-handle {
+    transition: transform 0.7s ease;
+}
+
+.bismillah-feedback {
+    z-index: 10;
+}

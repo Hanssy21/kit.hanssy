@@ -2430,116 +2430,49 @@ function eliminarJugador() {
 
 }
 
-/* ==========================================
-   HANSSY ROY - PALANCA INTERACTIVA
-========================================== */
+// ==========================================
+// HANSSY ROY - PALANCA BISSMILLAH
+// ==========================================
 
-document.addEventListener("DOMContentLoaded", () => {
+const panel = document.querySelector(".hanssy-bismillah");
+const lever = document.querySelector(".lever-handle");
+const feedback = document.querySelector(".bismillah-feedback");
+const resetButton = document.getElementById("bismillahReset");
 
-    const lever = document.getElementById("hanssy-lever");
-    const panel = document.querySelector(".hanssy-bismillah");
-    const feedback = document.getElementById("bismillah-feedback");
+let palancaActiva = false;
 
-    if (!lever || !panel || !feedback) return;
+lever.addEventListener("click", () => {
 
-    let dragging = false;
-    let startY = 0;
-    let movement = 0;
-    let activated = false;
+    if (palancaActiva) return;
 
-    const limite = 85;
+    palancaActiva = true;
 
-    lever.addEventListener("pointerdown", (event) => {
+    // Ocultar mensaje anterior
+    feedback.classList.remove("active");
 
-        dragging = true;
-        activated = false;
-        startY = event.clientY;
-        movement = 0;
+    // Ocultar pantalla oscura
+    panel.classList.add("activated");
 
-        lever.setPointerCapture(event.pointerId);
-        lever.style.cursor = "grabbing";
+    // Bajar la palanca
+    lever.style.transition = "transform 0.7s ease";
+    lever.style.transform = "translateX(-50%) rotate(25deg)";
 
-    });
-
-    lever.addEventListener("pointermove", (event) => {
-
-        if (!dragging) return;
-
-        movement = Math.max(
-            0,
-            Math.min(limite, event.clientY - startY)
-        );
-
-        lever.style.transform =
-            `translateX(-50%) translateY(${movement}px)`;
-
-        if (movement >= limite && !activated) {
-            activarBismillah();
-        }
-
-    });
-
-    function restaurarPalanca() {
-
-        dragging = false;
-        lever.style.cursor = "grab";
-
-        lever.style.transition =
-            "transform .4s ease";
-
-        lever.style.transform =
-            "translateX(-50%)";
-
-        setTimeout(() => {
-            lever.style.transition = "";
-        }, 450);
-    }
-
-    lever.addEventListener("pointerup", () => {
-        if (!dragging) return;
-        restaurarPalanca();
-    });
-
-    lever.addEventListener("pointercancel", () => {
-        if (dragging) restaurarPalanca();
-    });
-
-    function activarBismillah() {
-
-        if (activated) return;
-
-        activated = true;
-
-        panel.classList.add("activated");
-
-        feedback.classList.remove("active");
-
-        void feedback.offsetWidth;
+    // Mostrar mensajes cuando termine de bajar
+    setTimeout(() => {
 
         feedback.classList.add("active");
 
-        if (navigator.vibrate) {
-            navigator.vibrate(100);
-        }
-
-        setTimeout(() => {
-            panel.classList.remove("activated");
-        }, 2000);
-
-    }
-
-    console.log("HANSSY ROY - Palanca activada");
+    }, 700);
 
 });
-// ==========================================
-// BOTÓN REINICIAR BISSMILLAH
-// ==========================================
 
-const resetButton = document.getElementById("bismillahReset");
+
+// ==========================================
+// BOTÓN REINICIAR ﷽
+// ==========================================
 
 resetButton.addEventListener("click", () => {
 
-    // Recargar toda la página
     window.location.reload();
 
 });
