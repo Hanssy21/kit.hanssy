@@ -797,3 +797,142 @@
     </div>
 
 </section>
+
+
+
+<section class="hamsa-card">
+
+    <div class="hamsa-title">
+        MANO HAMSA
+    </div>
+
+    <div class="hamsa-watermark">
+        HANSSY ROY
+    </div>
+
+    <div class="hamsa-drawing" id="hamsa-hand">
+
+        <svg viewBox="0 0 240 280"
+             class="hamsa-svg">
+
+            <defs>
+                <linearGradient id="hamsaGradient"
+                    x1="0%" y1="0%"
+                    x2="100%" y2="100%">
+
+                    <stop offset="0%" stop-color="#7fffff"/>
+                    <stop offset="50%" stop-color="#00cfff"/>
+                    <stop offset="100%" stop-color="#276aff"/>
+
+                </linearGradient>
+
+                <filter id="hamsaGlow">
+                    <feGaussianBlur stdDeviation="4"
+                        result="blur"/>
+
+                    <feMerge>
+                        <feMergeNode in="blur"/>
+                        <feMergeNode in="SourceGraphic"/>
+                    </feMerge>
+                </filter>
+            </defs>
+
+            <!-- CONTORNO DE LA MANO -->
+
+            <path
+                class="hamsa-outline"
+                d="
+                M120 260
+                C85 260 62 239 62 205
+                L62 145
+                C62 132 44 130 40 145
+                L31 169
+                C26 183 8 176 13 158
+                L36 77
+                C42 55 70 60 70 83
+                L70 117
+                L70 39
+                C70 13 102 13 102 39
+                L102 111
+                L102 25
+                C102 0 138 0 138 25
+                L138 111
+                L138 43
+                C138 19 170 19 170 43
+                L170 125
+                L170 85
+                C170 61 201 61 201 85
+                L201 183
+                C201 232 170 260 120 260
+                Z"
+                fill="#102b42"
+                stroke="url(#hamsaGradient)"
+                stroke-width="5"
+                stroke-linejoin="round"
+                filter="url(#hamsaGlow)"
+            />
+
+            <!-- DECORACIÓN DE LA PALMA -->
+
+            <circle cx="120" cy="164"
+                r="43"
+                fill="#071a2a"
+                stroke="#42eaff"
+                stroke-width="2"/>
+
+            <!-- OJO -->
+
+            <g id="hamsa-eye-drawing">
+
+                <path
+                    d="M88 164 Q120 125 152 164 Q120 203 88 164Z"
+                    fill="none"
+                    stroke="#7fffff"
+                    stroke-width="3"
+                />
+
+                <circle cx="120" cy="164"
+                    r="13"
+                    fill="#00cfff"/>
+
+                <circle cx="120" cy="164"
+                    r="6"
+                    fill="#071a2a"/>
+
+                <circle cx="124" cy="159"
+                    r="3"
+                    fill="white"/>
+
+            </g>
+
+            <!-- DETALLES -->
+
+            <path d="M120 215 L120 235"
+                stroke="#42eaff"
+                stroke-width="3"
+                stroke-linecap="round"/>
+
+            <circle cx="120" cy="224"
+                r="4"
+                fill="#7fffff"/>
+
+        </svg>
+
+    </div>
+
+    <button id="hamsa-eye"
+            class="hamsa-eye">
+        CERRAR / ABRIR OJO
+    </button>
+
+    <p id="hamsa-status">
+        PROTECCIÓN ACTIVADA
+    </p>
+
+    <div class="hamsa-footer">
+        HANSSY ROY
+    </div>
+
+</section>
+
+

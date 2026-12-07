@@ -2556,4 +2556,91 @@ function eliminarJugador() {
 
 })();
 
+/* ======================================
+   HANSSY ROY - HAMSA INTERACTIVA
+====================================== */
+
+(() => {
+
+    const mano = document.getElementById(
+        "hamsa-hand"
+    );
+
+    const ojo = document.getElementById(
+        "hamsa-eye"
+    );
+
+    const estado = document.getElementById(
+        "hamsa-status"
+    );
+
+    if (!mano || !ojo || !estado) return;
+
+    let cerrada = false;
+
+    function moverMano() {
+
+        mano.classList.remove("hamsa-move");
+
+        void mano.offsetWidth;
+
+        mano.classList.add("hamsa-move");
+
+    }
+
+    function cambiarEstado() {
+
+        cerrada = !cerrada;
+
+        mano.classList.toggle(
+            "closed",
+            cerrada
+        );
+
+        estado.textContent = cerrada
+            ? "OJO CERRADO"
+            : "PROTECCIÓN ACTIVADA";
+
+        ojo.textContent = cerrada
+            ? "ABRIR OJO"
+            : "CERRAR / ABRIR OJO";
+
+    }
+
+    // CLIC EN LA MANO
+
+    mano.addEventListener(
+        "click",
+        moverMano
+    );
+
+    // CLIC EN EL OJO
+
+    ojo.addEventListener(
+        "click",
+        cambiarEstado
+    );
+
+    // TECLA 8
+
+    document.addEventListener(
+        "keydown",
+        event => {
+
+            if (
+                (event.key === "8" ||
+                 event.code === "Numpad8") &&
+                !event.repeat &&
+                !event.target.matches(
+                    "input, textarea"
+                )
+            ) {
+                moverMano();
+            }
+
+        }
+    );
+
+})();
+
 
